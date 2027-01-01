@@ -2,27 +2,27 @@ import { KundaliSchema, type KundaliData, type Planet } from "../types";
 
 type Source = KundaliData["source"];
 const DOMAIN_SOURCES: Array<{ match: RegExp; source: Source }> = [
-  { match: /(^|\\.)astrosage\\.com$/i, source: "astrosage" },
-  { match: /(^|\\.)prokerala\\.com$/i, source: "prokerala" },
-  { match: /(^|\\.)mpanchang\\.com$/i, source: "mpanchang" }
+  { match: /(^|\.)astrosage\.com$/i, source: "astrosage" },
+  { match: /(^|\.)prokerala\.com$/i, source: "prokerala" },
+  { match: /(^|\.)mpanchang\.com$/i, source: "mpanchang" }
 ];
 
 function identifySource(hostname: string): Source {
   return DOMAIN_SOURCES.find(({ match }) => match.test(hostname))?.source ?? "unknown";
 }
 function cleanText(value: string): string {
-  return value.replace(/[\\t\\r ]+/g, " ").replace(/\\n{3,}/g, "\\n\\n").trim();
+  return value.replace(/[\t\r ]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 }
 function directCellText(cell: HTMLTableCellElement): string {
   return Array.from(cell.childNodes)
     .filter((node) => node.nodeType === Node.TEXT_NODE)
     .map((node) => node.textContent ?? "")
     .join(" ")
-    .replace(/\\s+/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 function parseHouse(description: string): number | undefined {
-  const match = description.match(/situated in (\\d{1,2})(?:st|nd|rd|th) House/i);
+  const match = description.match(/situated in (\d{1,2})(?:st|nd|rd|th) House/i);
   if (!match) return undefined;
   const house = Number(match[1]);
   return house >= 1 && house <= 12 ? house : undefined;
