@@ -1,0 +1,22 @@
+import { z } from "zod";
+
+export const PlanetSchema = z.object({
+  name: z.string().min(1),
+  sign: z.string().optional(),
+  house: z.number().int().min(1).max(12).optional(),
+  nakshatra: z.string().optional(),
+  sourceText: z.string().optional()
+});
+export const DashaSchema = z.object({ mahaDasha: z.string().optional(), antarDasha: z.string().optional(), periodText: z.string().optional() });
+export const KundaliSchema = z.object({
+  schemaVersion: z.literal(1),
+  source: z.enum(["astrosage", "prokerala", "mpanchang", "unknown"]),
+  pageTitle: z.string(), url: z.string(), extractedAt: z.string(),
+  ascendant: z.string().optional(), moonSign: z.string().optional(), nakshatra: z.string().optional(),
+  planets: z.array(PlanetSchema).default([]), dasha: DashaSchema.optional(),
+  doshas: z.array(z.string()).default([]), rawText: z.string(),
+  confidence: z.number().min(0).max(1), warnings: z.array(z.string()).default([])
+});
+export type KundaliData = z.infer<typeof KundaliSchema>;
+export type Planet = z.infer<typeof PlanetSchema>;
+export interface SavedReading { id: string; title: string; savedAt: string; chart: KundaliData; }
