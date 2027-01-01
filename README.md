@@ -37,6 +37,20 @@ The extension does not collect or upload kundali data by default. Saved readings
 
 Astrology is a traditional belief system and is provided for cultural and entertainment purposes. Kundali Lens does not predict the future and must not be used for medical, legal, financial, or other consequential decisions.
 
+## Workspace modules
+
+- Chart: planetary table and chart overview
+- Analysis: extracted Karak and Avastha tables plus conservative explanations
+- Dasha: Vimshottari data when detected
+- Systems catalogue: calculations, predictions/reports, numerology, Dasha, Lal Kitab and KP menu coverage
+- Compatibility: planned two-chart comparison
+- Profile & files: local chart management boundaries
+- Reports: print and JSON export
+- Library: local saved readings
+- Preferences: interface language and preferred chart style
+
+The menu catalogue is broader than the current extraction implementation. A module being listed does not mean its page adapter is complete.
+
 ## Supported extraction
 
-Website support will be documented per adapter. Extraction is limited to content visible in the active webpage; login-only, app-only, hidden, or inaccessible data is not read.
+AstroSage planetary positions are the first structured adapter. Karak, Avastha and Dasha extraction are being developed and require browser verification. Prokerala and mPanchang are not yet implemented. Extraction is limited to content visible in the active webpage; login-only, app-only, hidden, or inaccessible data is not read.
