@@ -155,7 +155,7 @@ export function extractVisibleKundali(documentRef: Document, url: string): Kunda
     }
   } else {
     const host = new URL(url).hostname;
-    warnings.push(/(^|\\.)youtube\\.com$/i.test(host) || /(^|\\.)youtu\\.be$/i.test(host)
+    warnings.push(/(^|\.)youtube\.com$/i.test(host) || /(^|\.)youtu\.be$/i.test(host)
       ? "This is a YouTube video/embed page, not an astrology chart page. No chart values were extracted."
       : source === "unknown" ? "This website does not have a dedicated extraction adapter yet." : "A dedicated adapter for this website has not been implemented yet.");
   }
