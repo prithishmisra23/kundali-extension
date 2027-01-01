@@ -116,7 +116,8 @@ export default function App() {
         <span className="eyebrow">STRUCTURED INTERPRETATION</span><h2>Chart analysis</h2>
         {!chart ? <p className="empty-note">Scan a chart to populate analysis.</p> : <>
           {explanations.map((item) => <article className={\`explanation \${item.kind}\`} key={item.title}><div className="explanation-title">{item.title}</div><p>{item.body}</p><small>{item.evidence}</small></article>)}
-          {chart.sourceSections.map((section, index) => <article className="catalog-group" key={section.title + index}><h3>{section.title}</h3>{section.rows.length > 0 ? <DataTable headers={section.headers} rows={section.rows}/> : <p>{section.text || "No visible section text extracted."}</p>}<small>Source section · {section.kind}</small></article>)}\n          <h3>Karak</h3><DataTable headers={["Karak", "Sthir", "Chara"]} rows={chart.karakas.map((k) => [k.karaka, k.sthir, k.chara])}/>
+          {chart.sourceSections.map((section, index) => <article className="catalog-group" key={section.title + index}><h3>{section.title}</h3>{section.rows.length > 0 ? <DataTable headers={section.headers} rows={section.rows}/> : <p>{section.text || "No visible section text extracted."}</p>}<small>Source section · {section.kind}</small></article>)}
+          <h3>Karak</h3><DataTable headers={["Karak", "Sthir", "Chara"]} rows={chart.karakas.map((k) => [k.karaka, k.sthir, k.chara])}/>
           <h3>Avastha</h3><DataTable headers={["Planet", "Jagrat", "Baladi", "Deeptadi"]} rows={chart.avasthas.map((a) => [a.planet, a.jagrat, a.baladi, a.deeptadi])}/>
         </>}
       </>}
