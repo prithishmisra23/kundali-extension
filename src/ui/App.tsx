@@ -136,7 +136,7 @@ export default function App() {
         <div className="catalog-group"><h3>Predictions & reports</h3><p>Life · Love · Career · Nature · Health Index · Varshaphal · Mangal Dosha · Sade Sati · Kalsarp · Gemstones · Rudraksha · Yantra · Transit Predictions</p><small>Source-provided predictions will be clearly labelled as source content, not validated outcomes. No future-prediction engine is planned.</small></div>
         <div className="catalog-group"><h3>Numerology</h3><p>Key Details · Radical Number · Destiny Number · Name Number · Auspicious Place & Time · Health & Career · Fasts & Remedies</p><small>Separate numerology data model and adapter not implemented yet.</small></div>
         <div className="catalog-group"><h3>Dasha</h3><p>Vimshottari · Char · Yogini · Lal Kitab Dasha</p><small>Vimshottari extraction is in progress; other Dasha types need separate adapters.</small></div>
-        <div className="catalog-group"><h3>Lal Kitab</h3><p>Chart & Planet Houses · Debts · Teva · Dasha · Worksheet · Varshaphal · Month Charts · Predictions</p><small>Dedicated Lal Kitab extraction is not implemented yet.</small></div>
+        <div className="catalog-group"><h3>Lal Kitab</h3><p>Chart & Planet Houses · Debts · Teva · Dasha · Worksheet · Varshaphal · Month Charts · Predictions</p><small>Lal Kitab Chart & Planet Houses has a first table adapter; Debts, Teva, Dasha, Worksheet and Varshaphal pages still need separate adapters.</small></div>
         <div className="catalog-group"><h3>KP System</h3><p>Planets & Cusps · Significators & RPs · 4-Step Significator · Cuspal Interlink · Planet Signification · KP Aspects</p><small>Dedicated KP extraction is not implemented yet.</small></div>
       </>}
 
