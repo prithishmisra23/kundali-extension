@@ -105,8 +105,13 @@ export function extractVisibleKundali(documentRef: Document, url: string): Kunda
     karakas: [] as ReturnType<typeof parseAstroSage>["karakas"], avasthas: [] as ReturnType<typeof parseAstroSage>["avasthas"],
     dasha: undefined as ReturnType<typeof parseAstroSage>["dasha"] };
   if (source === "astrosage") {
+    const birthForm = documentRef.querySelector<HTMLFormElement>('form#two[action*="createsession.asp"]');
     data = parseAstroSage(documentRef);
-    if (!data.planets.length) warnings.push("AstroSage planetary table was not found or its columns were not recognized.");
+    if (!data.planets.length && birthForm) {
+      warnings.push("AstroSage birth-details form detected. This is a chart-generation page, not a generated Kundli. Submit the form on AstroSage or open an existing chart, then scan the resulting chart page.");
+    } else if (!data.planets.length) {
+      warnings.push("AstroSage chart page detected, but the planetary table was not found or its columns were not recognized.");
+    }
   } else {
     warnings.push(source === "unknown" ? "This website does not have a dedicated extraction adapter yet." : "A dedicated adapter for this website has not been implemented yet.");
   }
