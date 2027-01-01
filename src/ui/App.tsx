@@ -101,7 +101,7 @@ export default function App() {
       {active === "chart" && <>
         <div className="section-heading"><div><span className="eyebrow">YOUR SOURCE DATA</span><h2>Chart overview</h2></div>{chart && <button className="icon-button" title="Save reading" onClick={onSave}><BookOpen size={17}/></button>}</div>
         {!chart ? <div className="empty-state"><ScanSearch/><h2>Start with your chart</h2><p>Open AstroSage or another supported kundali page, then scan the current tab.</p></div> : <>
-          <div className="source-card"><span>Source</span><strong>{chart.source}</strong><small>{chart.planets.length} planetary records · {Math.round(chart.confidence * 100)}% provisional extraction score</small></div>
+          <div className="source-card"><span>Source</span><strong>{chart.source}</strong><small>{chart.planets.length} planetary records · accuracy not yet benchmarked</small></div>
           <div className="metric-grid"><div><small>Lagna</small><strong>{chart.ascendant ?? "Not extracted"}</strong></div><div><small>Moon sign</small><strong>{chart.moonSign ?? "Not extracted"}</strong></div></div>
           <DataTable headers={["Planet", "Sign", "Longitude", "Nakshatra", "Pada", "Motion"]} rows={chart.planets.map((p) => [p.name, p.sign ?? "", p.longitude ?? "", p.nakshatra ?? "", String(p.pada ?? ""), p.motion ?? ""])} />
           {chart.warnings.map((warning) => <p className="warning" key={warning}>{warning}</p>)}
