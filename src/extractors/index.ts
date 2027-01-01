@@ -59,7 +59,7 @@ function parseAstroSage(documentRef: Document) {
         nakshatra: cleanText(cells[ix("nakshatra")].textContent ?? ""),
         ...(Number.isInteger(pada) && pada >= 1 && pada <= 4 ? { pada } : {}),
         motion: motionFlag === "D" ? "direct" : motionFlag === "R" ? "retrograde" : "unknown",
-        combust: combustFlag ? true : false,
+        combust: combustFlag === "C" ? true : combustFlag === "-" || combustFlag === "" ? false : null,
         ...(ix("relation") >= 0 && cleanText(cells[ix("relation")].textContent ?? "")
           ? { relation: cleanText(cells[ix("relation")].textContent ?? "") } : {}),
         ...(house ? { house } : {}), sourceText: description
@@ -110,7 +110,7 @@ export function extractVisibleKundali(documentRef: Document, url: string): Kunda
   } else {
     warnings.push(source === "unknown" ? "This website does not have a dedicated extraction adapter yet." : "A dedicated adapter for this website has not been implemented yet.");
   }
-  const confidence = source === "astrosage" && data.planets.length >= 10 ? 0.9 : data.planets.length ? 0.65 : 0.05;
+  const confidence = 0.05; // Not benchmarked against a verified live-page fixture yet.\n  if (source === "astrosage" && data.planets.length) warnings.push("Extraction is implemented but not yet benchmarked against a verified chart fixture.");
   return KundaliSchema.parse({
     schemaVersion: 1, source, pageTitle: documentRef.title || "Kundali reading", url,
     extractedAt: new Date().toISOString(), ascendant: data.ascendant, moonSign: data.moonSign,
