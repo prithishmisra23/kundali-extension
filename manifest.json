@@ -3,13 +3,28 @@
   "name": "Kundali Lens",
   "description": "Understand the kundali already shown on your astrology page.",
   "version": "0.1.0",
-  "permissions": ["sidePanel", "activeTab", "storage", "scripting"],
-  "host_permissions": ["https://*.astrosage.com/*", "https://*.prokerala.com/*", "https://*.mpanchang.com/*"],
-  "background": { "service_worker": "background.js", "type": "module" },
-  "action": { "default_title": "Open Kundali Lens" },
-  "side_panel": { "default_path": "index.html" },
+  "permissions": ["sidePanel", "activeTab", "storage"],
+  "host_permissions": [
+    "https://*.astrosage.com/*",
+    "https://*.prokerala.com/*",
+    "https://*.mpanchang.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Kundali Lens"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
   "content_scripts": [{
-    "matches": ["https://*.astrosage.com/*", "https://*.prokerala.com/*", "https://*.mpanchang.com/*"],
+    "matches": [
+      "https://*.astrosage.com/*",
+      "https://*.prokerala.com/*",
+      "https://*.mpanchang.com/*"
+    ],
     "js": ["content.js"],
     "run_at": "document_idle"
   }]
