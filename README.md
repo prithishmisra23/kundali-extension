@@ -57,4 +57,14 @@ The AstroSage homepage contains a birth-details form (`form#two`) that submits t
 
 ## Supported extraction
 
-AstroSage planetary positions are the first structured adapter. Karak, Avastha and Dasha extraction are being developed and require browser verification. Prokerala and mPanchang are not yet implemented. Extraction is limited to content visible in the active webpage; login-only, app-only, hidden, or inaccessible data is not read.
+AstroSage page families currently recognized:
+
+- **Planetary positions** — the standard Planets / Rashi / Longitude / Nakshatra / Pada table. This is the existing planetary adapter and is not yet benchmarked against a verified live-page fixture.
+- **Lal Kitab Chart & Planet Houses** — preserves the Planetary Degree And Their Positions and House Positions tables in a dedicated Lal Kitab source-section structure. Fields such as Soya, Kismat Jaganewala, Benefic/Malefic, Maalik, PakkaGhar, Exallt and Deblt are not coerced into standard planetary fields.
+- **General Prediction** — extracts visible AstroSage text sections such as Character, Happiness and Fulfillment, and Life Style. These are labelled as source-published text, not facts or predictions generated or validated by Kundali Lens.
+- **Dasha** — the Vimshottari extraction path is retained; other Dasha types need separate fixtures and adapters.
+- **Navigation / unsupported pages** — menu labels, homepage forms and embedded YouTube pages are not interpreted as chart data.
+
+The supplied AstroSage menu also lists Calculations, Predictions & Reports, Numerology, Dasha, Lal Kitab, KP System and Match Horoscope. These are navigation categories, not proof that every report adapter exists. KP System, numerology, compatibility, Lal Kitab debts/Teva/Dasha/worksheets, and other report pages still require their own source fixtures and schemas. Prokerala and mPanchang are not yet implemented.
+
+Extraction is limited to content visible in the active webpage; login-only, app-only, hidden, or inaccessible data is not read.
