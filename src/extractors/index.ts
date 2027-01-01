@@ -2,15 +2,15 @@ import { KundaliSchema, type KundaliData, type Planet } from "../types";
 
 type Source = KundaliData["source"];
 const DOMAIN_SOURCES: Array<{ match: RegExp; source: Source }> = [
-  { match: /(^|\\.)astrosage\\.com$/i, source: "astrosage" },
-  { match: /(^|\\.)prokerala\\.com$/i, source: "prokerala" },
-  { match: /(^|\\.)mpanchang\\.com$/i, source: "mpanchang" }
+  { match: /(^|\.)astrosage\.com$/i, source: "astrosage" },
+  { match: /(^|\.)prokerala\.com$/i, source: "prokerala" },
+  { match: /(^|\.)mpanchang\.com$/i, source: "mpanchang" }
 ];
 function identifySource(hostname: string): Source {
   return DOMAIN_SOURCES.find(({ match }) => match.test(hostname))?.source ?? "unknown";
 }
 function cleanText(value: string): string {
-  return value.replace(/[\\t\\r ]+/g, " ").replace(/\\n{3,}/g, "\\n\\n").trim();
+  return value.replace(/[\t\r ]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 }
 function tableHeaders(table: HTMLTableElement): string[] {
   const first = table.querySelector("tr");
@@ -26,7 +26,7 @@ function rowsByHeader(documentRef: Document, expected: string[]): HTMLTableEleme
     .find((table) => expected.every((header) => tableHeaders(table).includes(header)));
 }
 function parseHouse(description: string): number | undefined {
-  const match = description.match(/situated in (\\d{1,2})(?:st|nd|rd|th) House/i);
+  const match = description.match(/situated in (\d{1,2})(?:st|nd|rd|th) House/i);
   if (!match) return undefined;
   const house = Number(match[1]);
   return house >= 1 && house <= 12 ? house : undefined;
@@ -80,7 +80,7 @@ function parseAstroSage(documentRef: Document) {
       .filter((x) => x.planet);
   });
   const dashaCard = Array.from(documentRef.querySelectorAll(".vd-panel")).find((el) => /Vimshottari Dasha/i.test(el.textContent ?? ""));
-  const balanceText = dashaCard?.querySelector(".vd-sub-hdg")?.textContent?.replace(/Balance Of Dasha\\s*:/i, "").trim();
+  const balanceText = dashaCard?.querySelector(".vd-sub-hdg")?.textContent?.replace(/Balance Of Dasha\s*:/i, "").trim();
   const timeline = dashaCard ? Array.from(dashaCard.querySelectorAll(".dasa .hover-row")).map((row) => ({
     planet: cleanText(row.querySelector(".planet")?.textContent ?? ""),
     endDate: cleanText(row.querySelector(".date")?.textContent ?? "")
@@ -113,7 +113,7 @@ function extractPredictionSections(documentRef: Document) {
       if (value && !/^(Next|Previous)$/i.test(value)) chunks.push(value);
       node = node.nextElementSibling;
     }
-    return [{ kind: "prediction" as const, title, headers: [], rows: [], text: chunks.join("\\n\\n").slice(0, 8000) }];
+    return [{ kind: "prediction" as const, title, headers: [], rows: [], text: chunks.join("\n\n").slice(0, 8000) }];
   });
 }
 
@@ -143,7 +143,7 @@ export function extractVisibleKundali(documentRef: Document, url: string): Kunda
     else if (hasDasha) pageType = "dasha";
     else if (documentRef.querySelector('form#two[action*="createsession.asp"]')) {
       warnings.push("AstroSage birth-details form detected. This is a chart-generation page, not a generated Kundli. Generate or open a chart on AstroSage, then scan its result page.");
-    } else if (/youtube\\.com$/i.test(new URL(url).hostname)) {
+    } else if (/youtube\.com$/i.test(new URL(url).hostname)) {
       warnings.push("This is an embedded YouTube page, not an AstroSage chart-data page. No chart values were extracted.");
     } else if (documentRef.querySelector("nav a, .menu a, a[href*='lal'], a[href*='prediction']")) {
       pageType = "navigation";
