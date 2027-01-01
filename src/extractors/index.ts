@@ -110,7 +110,8 @@ export function extractVisibleKundali(documentRef: Document, url: string): Kunda
   } else {
     warnings.push(source === "unknown" ? "This website does not have a dedicated extraction adapter yet." : "A dedicated adapter for this website has not been implemented yet.");
   }
-  const confidence = 0.05; // Not benchmarked against a verified live-page fixture yet.\n  if (source === "astrosage" && data.planets.length) warnings.push("Extraction is implemented but not yet benchmarked against a verified chart fixture.");
+  const confidence = 0.05; // Not benchmarked against a verified live-page fixture yet.
+  if (source === "astrosage" && data.planets.length) warnings.push("Extraction is implemented but not yet benchmarked against a verified chart fixture.");
   return KundaliSchema.parse({
     schemaVersion: 1, source, pageTitle: documentRef.title || "Kundali reading", url,
     extractedAt: new Date().toISOString(), ascendant: data.ascendant, moonSign: data.moonSign,
