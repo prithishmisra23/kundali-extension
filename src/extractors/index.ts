@@ -120,7 +120,9 @@ function extractPredictionSections(documentRef: Document) {
 /** Reads only visible, structured sections from the active page. */
 export function extractVisibleKundali(documentRef: Document, url: string): KundaliData {
   const source = identifySource(new URL(url).hostname);
-  const rawText = cleanText(documentRef.body?.innerText ?? "").slice(0, 30_000);
+  const rawText = cleanText(documentRef.body?.innerText ?? "").split("\\n")
+    .filter((line) => !/^(?:.*(?:'s Kundli|\\bDate\\s*:|\\bTime\\s*:|\\bPlace\\s*:|\\bEmail\\b|\\bPhone\\b).*)$/i.test(line))
+    .join("\\n").slice(0, 30_000);
   const warnings: string[] = [];
   const empty = {
     planets: [] as Planet[], ascendant: undefined as string | undefined, moonSign: undefined as string | undefined,
