@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  BookOpen, BarChart3, ChevronRight, Compass, FileText, Languages,
+  BookOpen, ChartNoAxesCombined, ChevronRight, Compass, FileText, Languages,
   Library, MessageCircle, Printer, ScanSearch, Settings2, ShieldAlert, Trash2
 } from "lucide-react";
 import type { KundaliData, SavedReading } from "../types";
@@ -101,8 +101,8 @@ export default function App() {
       {active === "chart" && <>
         <div className="section-heading"><div><span className="eyebrow">YOUR SOURCE DATA</span><h2>Chart overview</h2></div>{chart && <button className="icon-button" title="Save reading" onClick={onSave}><BookOpen size={17}/></button>}</div>
         {!chart ? <div className="empty-state"><ScanSearch/><h2>Start with your chart</h2><p>Open AstroSage or another supported kundali page, then scan the current tab.</p></div> : <>
-          <div className="source-card"><span>Source</span><strong>{chart.source}</strong><small>{chart.planets.length} planetary records · accuracy not yet benchmarked</small></div>
-          <div className="metric-grid"><div><small>Lagna</small><strong>{chart.ascendant ?? "Not extracted"}</strong></div><div><small>Moon sign</small><strong>{chart.moonSign ?? "Not extracted"}</strong></div></div>
+          <div className="source-card"><span>Source</span><strong>{chart.source} · {chart.pageType}</strong><small>{chart.planets.length} planetary records · source sections: {chart.sourceSections.length} · accuracy not yet benchmarked</small></div>
+          {chart.pageType !== "planetary-positions" && <p className="empty-note">This scan contains {chart.pageType.replaceAll("-", " ")} content. It is not a planetary-position page, so planetary fields are intentionally left empty.</p>}\n          <div className="metric-grid"><div><small>Lagna</small><strong>{chart.ascendant ?? "Not extracted"}</strong></div><div><small>Moon sign</small><strong>{chart.moonSign ?? "Not extracted"}</strong></div></div>
           <DataTable headers={["Planet", "Sign", "Longitude", "Nakshatra", "Pada", "Motion"]} rows={chart.planets.map((p) => [p.name, p.sign ?? "", p.longitude ?? "", p.nakshatra ?? "", String(p.pada ?? ""), p.motion ?? ""])} />
           {chart.warnings.map((warning) => <p className="warning" key={warning}>{warning}</p>)}
           <details className="raw-details"><summary>Raw visible page text</summary><pre>{chart.rawText || "No visible text found."}</pre></details>
@@ -113,7 +113,7 @@ export default function App() {
         <span className="eyebrow">STRUCTURED INTERPRETATION</span><h2>Chart analysis</h2>
         {!chart ? <p className="empty-note">Scan a chart to populate analysis.</p> : <>
           {explanations.map((item) => <article className={\`explanation \${item.kind}\`} key={item.title}><div className="explanation-title">{item.title}</div><p>{item.body}</p><small>{item.evidence}</small></article>)}
-          <h3>Karak</h3><DataTable headers={["Karak", "Sthir", "Chara"]} rows={chart.karakas.map((k) => [k.karaka, k.sthir, k.chara])}/>
+          {chart.sourceSections.map((section, index) => <article className="catalog-group" key={section.title + index}><h3>{section.title}</h3>{section.rows.length > 0 ? <DataTable headers={section.headers} rows={section.rows}/> : <p>{section.text || "No visible section text extracted."}</p>}<small>Source section · {section.kind}</small></article>)}\n          <h3>Karak</h3><DataTable headers={["Karak", "Sthir", "Chara"]} rows={chart.karakas.map((k) => [k.karaka, k.sthir, k.chara])}/>
           <h3>Avastha</h3><DataTable headers={["Planet", "Jagrat", "Baladi", "Deeptadi"]} rows={chart.avasthas.map((a) => [a.planet, a.jagrat, a.baladi, a.deeptadi])}/>
         </>}
       </>}
