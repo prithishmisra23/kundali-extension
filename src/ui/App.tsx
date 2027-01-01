@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  BookOpen, ChartNoAxesCombined, ChevronRight, Compass, FileText, Languages,
+  BookOpen, BarChart3, ChevronRight, Compass, FileText, Languages,
   Library, MessageCircle, Printer, ScanSearch, Settings2, ShieldAlert, Trash2
 } from "lucide-react";
 import type { KundaliData, SavedReading } from "../types";
@@ -10,7 +10,7 @@ import { deleteReading, getSavedReadings, saveReading } from "../storage";
 type Module = "chart" | "analysis" | "dasha" | "systems" | "compatibility" | "profile" | "reports" | "library" | "settings";
 const modules: Array<{ id: Module; label: string; detail: string; icon: typeof Compass }> = [
   { id: "chart", label: "Chart", detail: "Lagna, planets and chart data", icon: Compass },
-  { id: "analysis", label: "Analysis", detail: "Karak, Avastha and source notes", icon: ChartNoAxesCombined },
+  { id: "analysis", label: "Analysis", detail: "Karak, Avastha and source notes", icon: BarChart3 },
   { id: "dasha", label: "Dasha", detail: "Vimshottari periods and timeline", icon: FileText },
   { id: "systems", label: "Systems", detail: "Vedic, KP and Lal Kitab", icon: Settings2 },
   { id: "compatibility", label: "Compatibility", detail: "Compare two supplied charts", icon: MessageCircle },
