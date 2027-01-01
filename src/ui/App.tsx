@@ -7,13 +7,15 @@ import type { KundaliData, SavedReading } from "../types";
 import { explainChart } from "../interpretation/rules";
 import { deleteReading, getSavedReadings, saveReading } from "../storage";
 
-type Module = "chart" | "analysis" | "dasha" | "systems" | "compatibility" | "library" | "settings";
+type Module = "chart" | "analysis" | "dasha" | "systems" | "compatibility" | "profile" | "reports" | "library" | "settings";
 const modules: Array<{ id: Module; label: string; detail: string; icon: typeof Compass }> = [
   { id: "chart", label: "Chart", detail: "Lagna, planets and chart data", icon: Compass },
   { id: "analysis", label: "Analysis", detail: "Karak, Avastha and relationships", icon: ChartNoAxesCombined },
   { id: "dasha", label: "Dasha", detail: "Vimshottari periods and timeline", icon: FileText },
   { id: "systems", label: "Systems", detail: "Vedic, KP and Lal Kitab", icon: Settings2 },
   { id: "compatibility", label: "Compatibility", detail: "Compare two supplied charts", icon: MessageCircle },
+  { id: "profile", label: "Profile & files", detail: "Chart metadata and local files", icon: FileText },
+  { id: "reports", label: "Reports & print", detail: "Print and export chart data", icon: Printer },
   { id: "library", label: "Library", detail: "Saved readings on this device", icon: Library },
   { id: "settings", label: "Preferences", detail: "Language, chart display and privacy", icon: Languages }
 ];
@@ -126,18 +128,35 @@ export default function App() {
 
       {active === "systems" && <>
         <span className="eyebrow">ASTROLOGY SYSTEMS</span><h2>Systems & reports</h2>
-        <div className="feature-list">
-          <div><strong>Vedic astrology</strong><small>AstroSage planetary table extraction is the first adapter under development.</small></div>
-          <div><strong>KP System</strong><small>Dedicated KP page extraction is not implemented yet.</small></div>
-          <div><strong>Lal Kitab</strong><small>Dedicated Lal Kitab page extraction is not implemented yet.</small></div>
-          <div><strong>Predictions & reports</strong><small>Future-facing source claims will be labelled as source content, not presented as verified outcomes.</small></div>
-          <div><strong>Numerology</strong><small>Separate data model and source adapter required.</small></div>
-        </div>
+        <div className="catalog-group"><h3>Calculations</h3><p>Basic Details · Planetary Position · Lagna & Chandra Charts · Chalit · Ashtakvarga · Planetary Aspects · Shodashvarga · Friendship · ShadBala & BhavBala · Char Dasha · Yogini Dasha · Western System · Transit · Jaimini · Arudha · Upgraha · Worksheet</p><small>Planetary Position is the first adapter. Other pages require their own verified selectors and schemas.</small></div>
+        <div className="catalog-group"><h3>Predictions & reports</h3><p>Life · Love · Career · Nature · Health Index · Varshaphal · Mangal Dosha · Sade Sati · Kalsarp · Gemstones · Rudraksha · Yantra · Transit Predictions</p><small>Source-provided predictions will be clearly labelled as source content, not validated outcomes. No future-prediction engine is planned.</small></div>
+        <div className="catalog-group"><h3>Numerology</h3><p>Key Details · Radical Number · Destiny Number · Name Number · Auspicious Place & Time · Health & Career · Fasts & Remedies</p><small>Separate numerology data model and adapter not implemented yet.</small></div>
+        <div className="catalog-group"><h3>Dasha</h3><p>Vimshottari · Char · Yogini · Lal Kitab Dasha</p><small>Vimshottari extraction is in progress; other Dasha types need separate adapters.</small></div>
+        <div className="catalog-group"><h3>Lal Kitab</h3><p>Chart & Planet Houses · Debts · Teva · Dasha · Worksheet · Varshaphal · Month Charts · Predictions</p><small>Dedicated Lal Kitab extraction is not implemented yet.</small></div>
+        <div className="catalog-group"><h3>KP System</h3><p>Planets & Cusps · Significators & RPs · 4-Step Significator · Cuspal Interlink · Planet Signification · KP Aspects</p><small>Dedicated KP extraction is not implemented yet.</small></div>
       </>}
 
       {active === "compatibility" && <>
         <span className="eyebrow">TWO-CHART WORKSPACE</span><h2>Compatibility</h2>
         <div className="empty-state"><MessageCircle/><p>Compatibility is not enabled yet. This module will require two separately supplied chart datasets; it will not infer a second person's details.</p></div>
+      </>}
+
+      {active === "profile" && <>
+        <span className="eyebrow">CHART MANAGEMENT</span><h2>Profile & files</h2>
+        <div className="feature-list">
+          <div><strong>Chart profile</strong><small>{chart ? `Source: ${chart.source}. Extracted ${chart.planets.length} planetary records.` : "Scan a chart to view extracted profile metadata."}</small></div>
+          <div><strong>New / open / edit chart</strong><small>These actions remain on AstroSage. Kundali Lens will not create, edit or overwrite source charts.</small></div>
+          <div><strong>Local saved charts</strong><small>Use Library to save and remove readings stored by this extension.</small></div>
+          <div><strong>Cloud sync and sharing</strong><small>Not connected. Kundali Lens does not access AstroSage account credentials or cloud chart management.</small></div>
+        </div>
+      </>}
+
+      {active === "reports" && <>
+        <span className="eyebrow">EXPORT & PRINT</span><h2>Reports</h2>
+        <div className="feature-list">
+          <div><strong>Print current view</strong><small>Use the browser print dialog for the currently displayed module.</small><button className="secondary-button" onClick={() => window.print()}><Printer size={14}/> Print</button></div>
+          <div><strong>Export extracted chart data</strong><small>Download the structured data currently held in this panel as JSON.</small><button className="secondary-button" disabled={!chart} onClick={() => { if (!chart) return; const blob = new Blob([JSON.stringify(chart, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob); const link = document.createElement("a"); link.href = url; link.download = "kundali-lens-reading.json"; link.click(); URL.revokeObjectURL(url); }}><FileText size={14}/> Export JSON</button></div>
+        </div>
       </>}
 
       {active === "library" && <>
