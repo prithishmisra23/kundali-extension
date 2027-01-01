@@ -51,6 +51,10 @@ Astrology is a traditional belief system and is provided for cultural and entert
 
 The menu catalogue is broader than the current extraction implementation. A module being listed does not mean its page adapter is complete.
 
+### AstroSage homepage vs. chart result
+
+The AstroSage homepage contains a birth-details form (`form#two`) that submits to the AstroSage Cloud session endpoint. It collects name, sex, date/time, place, coordinates, timezone, DST, Ayanamsa and chart style. Kundali Lens does not submit or modify this form. When it detects the birth form without a planetary table, it reports that the user must generate or open a chart on AstroSage first. The chart adapter then reads visible planetary-position data from the resulting chart page. Matchmaking forms and marketing/report text are not treated as a natal chart.
+
 ## Supported extraction
 
 AstroSage planetary positions are the first structured adapter. Karak, Avastha and Dasha extraction are being developed and require browser verification. Prokerala and mPanchang are not yet implemented. Extraction is limited to content visible in the active webpage; login-only, app-only, hidden, or inaccessible data is not read.
