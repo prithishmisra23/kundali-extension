@@ -4,7 +4,7 @@ export const PlanetSchema = z.object({
   name: z.string().min(1),
   sign: z.string().optional(),
   house: z.number().int().min(1).max(12).optional(),
-  longitude: z.string().regex(/^\\d{2}-\\d{2}-\\d{2}$/).optional(),
+  longitude: z.string().regex(/^\d{2}-\d{2}-\d{2}$/).optional(),
   nakshatra: z.string().optional(),
   pada: z.number().int().min(1).max(4).optional(),
   motion: z.enum(["direct", "retrograde", "unknown"]).optional(),
