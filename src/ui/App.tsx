@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
-  BookOpen, ChartNoAxesCombined, ChevronRight, Compass, FileText, Languages,
+  BookOpen, BarChart3, ChevronRight, Compass, FileText, Languages,
   Library, MessageCircle, Printer, ScanSearch, Settings2, ShieldAlert, Trash2
 } from "lucide-react";
 import type { KundaliData, SavedReading } from "../types";
