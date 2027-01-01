@@ -3,6 +3,14 @@ export interface Explanation { title: string; body: string; evidence: string; ki
 
 /** Explains only extracted fields. It never calculates or predicts. */
 export function explainChart(chart: KundaliData): Explanation[] {
+  if (chart.pageType !== "planetary-positions") {
+    return [{
+      title: "Source-page interpretation boundary",
+      body: "This page is classified as " + chart.pageType.replaceAll("-", " ") + ". Kundali Lens explains only the source sections extracted from this page; it does not invent Lagna, Moon sign, planetary placements, or predictions.",
+      evidence: "Page type: " + chart.pageType,
+      kind: "caution"
+    }];
+  }
   const items: Explanation[] = [];
   const add = (title: string, value: string | undefined, body: (value: string) => string, missing: string) => {
     items.push(value ? { title, body: body(value), evidence: `Extracted field: ${title} = ${value}`, kind: "known" } :
