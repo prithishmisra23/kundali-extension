@@ -4,7 +4,12 @@ export const PlanetSchema = z.object({
   name: z.string().min(1),
   sign: z.string().optional(),
   house: z.number().int().min(1).max(12).optional(),
+  longitude: z.string().regex(/^\\d{2}-\\d{2}-\\d{2}$/).optional(),
   nakshatra: z.string().optional(),
+  pada: z.number().int().min(1).max(4).optional(),
+  motion: z.enum(["direct", "retrograde", "unknown"]).optional(),
+  combust: z.boolean().nullable().optional(),
+  relation: z.string().optional(),
   sourceText: z.string().optional()
 });
 export const DashaSchema = z.object({ mahaDasha: z.string().optional(), antarDasha: z.string().optional(), periodText: z.string().optional() });
